@@ -16,7 +16,7 @@
     "@tanstack/react-query": "5.101.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-router-dom": "7.18.2"
+    "react-router-dom": "7.18.5"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
@@ -31,7 +31,7 @@
     "jsdom": "29.1.1",
     "oxlint": "1.75.0",
     "typescript": "6.0.3",
-    "vite": "8.3.5",
+    "vite": "8.4.4",
     "vitest": "4.1.12"
   },
   "engines": {
