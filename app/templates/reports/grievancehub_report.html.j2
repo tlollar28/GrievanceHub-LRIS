@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ export.report.report_title }}</title>
+  <style>{{ embedded_css }}</style>
+</head>
+<body>
+  <header class="report-header">
+    <p class="brand">{{ export.report.brand }}</p>
+    <h1>{{ export.report.report_title }}</h1>
+    <dl class="report-meta">
+      {% if export.case_reference %}
+      <div><dt>Case Reference</dt><dd>{{ export.case_reference }}</dd></div>
+      {% endif %}
+      {% if export.version_number is not none %}
+      <div><dt>Report Version</dt><dd>{{ export.version_number }}</dd></div>
+      {% endif %}
+      {% if export.generated_at_display %}
+      <div><dt>Generated</dt><dd>{{ export.generated_at_display }}</dd></div>
+      {% endif %}
+      {% if export.report.case_information.case_title %}
+      <div><dt>Case Title</dt><dd>{{ export.report.case_information.case_title }}</dd></div>
+      {% endif %}
+      {% if export.report.case_information.local_number %}
+      <div><dt>Local</dt><dd>{{ export.report.case_information.local_number }}</dd></div>
+      {% endif %}
+      {% if export.presentation.top_governing_authorities %}
+      <div><dt>Top Authorities</dt><dd>{{ export.presentation.authority_count_label }}</dd></div>
+      {% endif %}
+    </dl>
+  </header>
+
+  {% if export.report.research_draft_notice %}
+  <aside class="notice-banner boxed-notice">
+    <strong>Research Draft —</strong> {{ export.report.research_draft_notice }}
+  </aside>
+  {% endif %}
+
+  <main class="report-body">
+    {% set pres = export.presentation %}
+    {% set ns = namespace(n=0) %}
+    {% from "_authority_block.html.j2" import authority_block, top_authority_card %}
+
+    {% if export.report.your_question %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Your Question</h2>
+      <p class="question-text">"{{ export.report.your_question }}"</p>
+    </section>
+    {% endif %}
+
+    {% set qa = pres.quick_assessment %}
+    {% if qa.summary or qa.grievability or qa.why %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section assessment-card">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Quick Assessment</h2>
+      {% if qa.summary %}<p class="assessment-summary">{{ qa.summary }}</p>{% endif %}
+      <p><strong>Grievability:</strong> {{ qa.grievability }}</p>
+      {% if qa.authority_support %}
+      <p><strong>Authority support:</strong> {{ qa.authority_support }}</p>
+      {% elif qa.confidence %}
+      <p><strong>Authority support:</strong> {{ qa.confidence }}</p>
+      {% endif %}
+      {% if qa.why %}<p>{{ qa.why }}</p>{% endif %}
+      {% if qa.cited_authorities %}
+      <ul class="cited-authorities">
+        {% for label in qa.cited_authorities %}
+        <li>{{ label }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if pres.issues_presented %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Issues Presented</h2>
+      {% if pres.issues_presented | length == 1 %}
+      <p class="issues-presented-single">{{ pres.issues_presented[0] }}</p>
+      {% else %}
+      <ul class="issues-presented-list">
+        {% for issue in pres.issues_presented %}
+        <li>{{ issue }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if pres.key_contract_violations %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Key Contract Violations / Union Contentions</h2>
+      {% for item in pres.key_contract_violations %}
+      {{ authority_block(item) }}
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% set remedy = pres.recommended_remedy %}
+    {% if remedy.statements or remedy.insufficient_notice %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section remedy-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Recommended Remedy</h2>
+      {% if remedy.statements %}
+      <ul class="remedy-list">
+        {% for statement in remedy.statements %}
+        <li>{{ statement }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if remedy.insufficient_notice %}
+      <p class="insufficient-notice">{{ remedy.insufficient_notice }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if pres.show_templates_section %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Matching Grievance Templates / Patterns</h2>
+      {% for template in export.report.matching_grievance_templates %}
+      <article class="template-block">
+        <pre>{{ template }}</pre>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% set analysis = export.report.detailed_analysis %}
+    {% if pres.grievance_framework_display or analysis.issues %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section detailed-analysis-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Detailed Analysis</h2>
+
+      {% if pres.grievance_framework_display %}
+      <div class="analysis-subsection">
+        <h3 class="subsection-heading-box">Grievance Framework</h3>
+        <p><strong>Issue Statement:</strong> {{ pres.grievance_framework_display }}</p>
+      </div>
+      {% endif %}
+
+      {% for issue in analysis.issues %}
+      <article class="analysis-subsection issue-analysis">
+        <h3 class="subsection-heading-box">Issue {{ loop.index }}. {{ issue.heading or issue.issue }}</h3>
+        {% if issue.relevant_facts %}
+        <h4>Relevant Facts</h4>
+        <ul>{% for fact in issue.relevant_facts %}<li>{{ fact }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if issue.governing_authorities %}
+        <h4>Governing Authority</h4>
+        <ul>{% for authority in issue.governing_authorities %}<li>{{ authority }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if issue.application_to_facts %}<h4>Application to the Facts</h4><p>{{ issue.application_to_facts }}</p>{% endif %}
+        {% if issue.union_position %}<h4>Union Position</h4><p>{{ issue.union_position }}</p>{% endif %}
+        {% if issue.management_limiting_authority %}
+        <h4>Management-Limiting / Adverse Authority</h4>
+        <ul>{% for authority in issue.management_limiting_authority %}<li>{{ authority }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if issue.unresolved_facts %}
+        <h4>Unresolved Facts</h4>
+        <ul>{% for fact in issue.unresolved_facts %}<li>{{ fact }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if issue.research_finding %}<p><em>{{ issue.research_finding }}</em></p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if analysis.evidence_to_gather %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Evidence to Gather</h2>
+      <ul class="evidence-checklist">
+      {% for item in analysis.evidence_to_gather %}
+        <li><span class="checkbox">&#9744;</span> {{ item }}</li>
+      {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if pres.strategic_tips %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Strategic Considerations</h2>
+      <ul>
+      {% for tip in pres.strategic_tips %}
+        <li><strong>{{ tip.title }}:</strong> {{ tip.text }}</li>
+      {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% set limitations = pres.limitations %}
+    {% if limitations.known_facts or limitations.missing_facts or limitations.caveats or pres.steward_gap_notices %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Limitations and Missing Sources</h2>
+      {% from "_limitations.html.j2" import limitations_panel %}
+      {{ limitations_panel(export.report, pres) }}
+    </section>
+    {% endif %}
+
+    {% set refs = export.presentation.source_references_display %}
+    {% if refs.found or refs.not_found %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Source References</h2>
+      {% if refs.found %}
+      <ul>
+        {% for item in refs.found %}
+        <li><strong>{{ item.source_type }}</strong>: {{ item.document_names | join(', ') }} — {{ item.summary_label }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if refs.not_found %}
+      <ul class="source-gap-list">
+        {% for item in refs.not_found %}
+        <li class="source-gap">{% if item.source_type %}<strong>{{ item.source_type }}</strong> — {% endif %}{{ item.issue }} — {{ item.reason }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% set citation_check = pres.citation_check %}
+    {% if citation_check and citation_check.message %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> {{ citation_check.heading }}</h2>
+      <p>{{ citation_check.message }}</p>
+    </section>
+    {% endif %}
+
+    {% set citations = export.report.supporting_authority_citations %}
+    {% set legacy_citations = pres.top_governing_authorities or pres.management_limiting_authority %}
+    {% if citations or legacy_citations %}
+    {% set ns.n = ns.n + 1 %}
+    <section class="report-section citations-section">
+      <h2 class="section-heading-box"><span class="section-number">{{ ns.n }}.</span> Supporting Authority / Citations</h2>
+      {% if citations %}
+      {% set citation_groups = [
+        ('CONTRACT', 'Controlling Contract Authority — National Agreement'),
+        ('CIM', 'Contract Interpretation — CIM'),
+        ('ELM', 'Related Employment / Labor Rules — ELM'),
+        ('LMOU', 'Local Contract Authority — LMOU'),
+        ('SUPERVISOR_MANUAL', 'Management-Duty / Supervisory Guidance'),
+        ('ARBITRATION', 'Persuasive Authority — Arbitration')
+      ] %}
+      {% for source_type, group_heading in citation_groups %}
+        {% set grouped = citations | selectattr('citation.document_type', 'equalto', source_type) | list %}
+        {% if grouped %}
+        <div class="citation-group">
+          <h3 class="subsection-heading-box">{{ group_heading }}</h3>
+          {% for item in grouped %}
+          <article class="authority-block">
+            <h4 class="authority-heading">{{ item.article_or_section }}{% if item.role_title %} — {{ item.role_title }}{% endif %}</h4>
+            <p class="citation-meta">
+              {{ item.citation.document_type }}{% if item.citation.document_name %} · {{ item.citation.document_name }}{% endif %}{% if item.citation.page is not none %} · p. {{ item.citation.page }}{% endif %}
+            </p>
+            {% if item.direct_quote %}<blockquote class="authority-quote">{{ item.direct_quote }}</blockquote>{% endif %}
+            {% if item.why_relevant %}<p><strong>Relevance:</strong> {{ item.why_relevant }}</p>{% endif %}
+            {% if item.citation.authority_role %}<p><strong>Role:</strong> {{ item.citation.authority_role }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endfor %}
+      {% else %}
+        {% if pres.top_governing_authorities %}
+        <div class="citation-group">
+          <h3 class="subsection-heading-box">Top Governing Authorities</h3>
+          {% for item in pres.top_governing_authorities %}
+          {{ top_authority_card(item) }}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if pres.management_limiting_authority %}
+        <div class="citation-group">
+          <h3 class="subsection-heading-box">Management-Limiting Authority / Management Position</h3>
+          {% for item in pres.management_limiting_authority %}
+          {{ authority_block(item) }}
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endif %}
+      <p class="final-disclaimer">
+        <strong>Research Draft —</strong> {{ export.report.research_draft_notice or (export.report.brand ~ " analysis for steward review. Not legal advice.") }}
+      </p>
+      <p class="citation-meta"><strong>Citation check:</strong> Review each quoted excerpt and factual assumption before filing.</p>
+    </section>
+    {% endif %}
+
+    {% if not (citations or legacy_citations) %}
+    <p class="final-disclaimer">
+      <strong>Research Draft —</strong> {{ export.report.research_draft_notice or (export.report.brand ~ " analysis for steward review. Not legal advice.") }}
+    </p>
+    <p class="citation-meta"><strong>Citation check:</strong> Review each quoted excerpt and factual assumption before filing.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

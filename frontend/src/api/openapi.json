@@ -1,0 +1,1776 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GrievanceHub",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/cases/{case_uuid}/workspace": {
+      "get": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "Get Case Workspace",
+        "operationId": "get_case_workspace_cases__case_uuid__workspace_get",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StewardWorkspaceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/{case_uuid}/messages": {
+      "get": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "List Case Messages",
+        "description": "Paginated conversation history for a single case (case-scoped).",
+        "operationId": "list_case_messages_cases__case_uuid__messages_get",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "oldest_first",
+                "newest_first"
+              ],
+              "type": "string",
+              "default": "oldest_first",
+              "title": "Order"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseMessagesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/{case_uuid}/outcomes": {
+      "post": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "Record Case Outcome",
+        "description": "Map the outcome command result and domain failures to HTTP.",
+        "operationId": "record_case_outcome_cases__case_uuid__outcomes_post",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordStepOutcomeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/saved/{case_uuid}/close": {
+      "post": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "Close Saved Case",
+        "operationId": "close_saved_case_cases_saved__case_uuid__close_post",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseCloseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/saved/{case_uuid}/settle": {
+      "post": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "Settle Saved Case",
+        "operationId": "settle_saved_case_cases_saved__case_uuid__settle_post",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CaseSettleRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/saved/{case_uuid}/archive": {
+      "post": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "Archive Saved Case",
+        "operationId": "archive_saved_case_cases_saved__case_uuid__archive_post",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateStatusRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cases/saved/{case_uuid}/reopen": {
+      "post": {
+        "tags": [
+          "Cases"
+        ],
+        "summary": "Reopen Saved Case",
+        "operationId": "reopen_saved_case_cases_saved__case_uuid__reopen_post",
+        "parameters": [
+          {
+            "name": "case_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReopenCaseRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReopenWorkflowResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CaseCloseRequest": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Outcome"
+          },
+          "outcome_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Notes"
+          },
+          "resolution_type": {
+            "type": "string",
+            "title": "Resolution Type",
+            "description": "e.g. resolved, withdrawn, denied_final, settled_via_close"
+          },
+          "close_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Close Date"
+          },
+          "closed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed By"
+          },
+          "final_grievance_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Grievance Step"
+          },
+          "supporting_document_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supporting Document Refs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "outcome",
+          "resolution_type"
+        ],
+        "title": "CaseCloseRequest"
+      },
+      "CaseMessageResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "content",
+          "metadata",
+          "created_at"
+        ],
+        "title": "CaseMessageResponse"
+      },
+      "CaseMessagesResponse": {
+        "properties": {
+          "case_uuid": {
+            "type": "string",
+            "title": "Case Uuid"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "oldest_first",
+              "newest_first"
+            ],
+            "title": "Order"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/CaseMessageResponse"
+            },
+            "type": "array",
+            "title": "Messages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_uuid",
+          "count",
+          "total",
+          "limit",
+          "offset",
+          "order",
+          "has_more",
+          "messages"
+        ],
+        "title": "CaseMessagesResponse"
+      },
+      "CaseSettleRequest": {
+        "properties": {
+          "settlement_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settlement Notes"
+          },
+          "settlement_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settlement Date"
+          },
+          "settlement_document_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Settlement Document Refs",
+            "description": "Settlement document references recorded in Case Memory."
+          },
+          "settlement_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settlement Amount",
+            "description": "Optional settlement amount recorded in Case Memory."
+          },
+          "settled_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settled By"
+          }
+        },
+        "type": "object",
+        "title": "CaseSettleRequest"
+      },
+      "CaseStepOutcomeRecord": {
+        "properties": {
+          "outcome_id": {
+            "type": "string",
+            "title": "Outcome Id"
+          },
+          "step_type": {
+            "type": "string",
+            "enum": [
+              "step_1_initial",
+              "step_2_appeal",
+              "step_3_appeal"
+            ],
+            "title": "Step Type"
+          },
+          "outcome_type": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "resolved",
+              "granted",
+              "partially_granted",
+              "denied",
+              "withdrawn",
+              "settled",
+              "appealed",
+              "closed_no_appeal",
+              "unknown"
+            ],
+            "title": "Outcome Type",
+            "default": "pending"
+          },
+          "decision_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Summary"
+          },
+          "decision_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Date",
+            "description": "Steward-supplied decision date when known; never invented."
+          },
+          "decision_maker_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Maker Name"
+          },
+          "decision_maker_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Maker Title"
+          },
+          "decision_document_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Document Refs"
+          },
+          "steward_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steward Notes"
+          },
+          "step_closed": {
+            "type": "boolean",
+            "title": "Step Closed",
+            "default": false
+          },
+          "case_closed": {
+            "type": "boolean",
+            "title": "Case Closed",
+            "default": false
+          },
+          "appeal_requested": {
+            "type": "boolean",
+            "title": "Appeal Requested",
+            "default": false
+          },
+          "next_step_target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "step_1_initial",
+                  "step_2_appeal",
+                  "step_3_appeal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Step Target"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step_type",
+          "recorded_at"
+        ],
+        "title": "CaseStepOutcomeRecord",
+        "description": "Management decision/outcome captured for a grievance step."
+      },
+      "CaseStepStage": {
+        "properties": {
+          "step_type": {
+            "type": "string",
+            "enum": [
+              "step_1_initial",
+              "step_2_appeal",
+              "step_3_appeal"
+            ],
+            "title": "Step Type"
+          },
+          "step_number": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Step Number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "open",
+              "analysis_generated",
+              "follow_up_active",
+              "draft_form_created",
+              "meeting_or_hearing_held",
+              "decision_added",
+              "closed_resolved",
+              "closed_withdrawn",
+              "reopened",
+              "appealed_to_next_step"
+            ],
+            "title": "Status",
+            "default": "open"
+          },
+          "is_closed": {
+            "type": "boolean",
+            "title": "Is Closed",
+            "default": false
+          },
+          "was_reopened": {
+            "type": "boolean",
+            "title": "Was Reopened",
+            "default": false
+          },
+          "appealed_from_prior_step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "step_1_initial",
+                  "step_2_appeal",
+                  "step_3_appeal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appealed From Prior Step"
+          },
+          "prior_step_outcome_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prior Step Outcome Id"
+          },
+          "report_version_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Version Id"
+          },
+          "report_version_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Version Number"
+          },
+          "follow_up_message_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Follow Up Message Ids"
+          },
+          "form_draft_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Form Draft Ids"
+          },
+          "export_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Export Refs"
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "template_availability": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "deferred_separate_form_required",
+                  "unconfirmed_pending_steward_confirmation"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Availability"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/CaseStepOutcomeRecord"
+            },
+            "type": "array",
+            "title": "Outcomes"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "reopened_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reopened At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step_type",
+          "step_number",
+          "opened_at"
+        ],
+        "title": "CaseStepStage",
+        "description": "One grievance step/stage within the same saved case workspace."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LifecycleActionAvailability": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "outcome",
+              "appeal",
+              "close",
+              "settle",
+              "archive",
+              "reopen"
+            ],
+            "title": "Action"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "available",
+          "reason"
+        ],
+        "title": "LifecycleActionAvailability"
+      },
+      "LifecycleResponse": {
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/SavedCaseSummary"
+          },
+          "action_taken": {
+            "type": "string",
+            "title": "Action Taken"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "workspace": {
+            "$ref": "#/components/schemas/StewardWorkspaceResponse"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "case",
+          "action_taken",
+          "message",
+          "workspace"
+        ],
+        "title": "LifecycleResponse"
+      },
+      "OutcomeResponse": {
+        "properties": {
+          "case_uuid": {
+            "type": "string",
+            "title": "Case Uuid"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/CaseStepOutcomeRecord"
+          },
+          "step": {
+            "$ref": "#/components/schemas/CaseStepStage"
+          },
+          "workflow": {
+            "$ref": "#/components/schemas/WorkflowStateView"
+          },
+          "case_overview": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Case Overview"
+          },
+          "workspace": {
+            "$ref": "#/components/schemas/StewardWorkspaceResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_uuid",
+          "outcome",
+          "step",
+          "workflow",
+          "case_overview",
+          "workspace"
+        ],
+        "title": "OutcomeResponse"
+      },
+      "RecordStepOutcomeRequest": {
+        "properties": {
+          "step_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Type"
+          },
+          "outcome_type": {
+            "type": "string",
+            "title": "Outcome Type",
+            "default": "pending"
+          },
+          "decision_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Summary"
+          },
+          "decision_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Date"
+          },
+          "steward_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steward Notes"
+          },
+          "close_case": {
+            "type": "boolean",
+            "title": "Close Case",
+            "default": false
+          },
+          "close_step": {
+            "type": "boolean",
+            "title": "Close Step",
+            "default": false
+          },
+          "appeal_to_next_step": {
+            "type": "boolean",
+            "title": "Appeal To Next Step",
+            "default": false
+          },
+          "decision_document_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Document Refs"
+          },
+          "resolution_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution Type"
+          },
+          "closed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed By"
+          }
+        },
+        "type": "object",
+        "title": "RecordStepOutcomeRequest",
+        "description": "Steward decision at current/named step (resolve/close or continue)."
+      },
+      "ReopenCaseRequest": {
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Optional steward or AI-supplied reopen reason; never invented."
+          },
+          "reopened_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reopened By"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "manual_ui",
+              "ai_command",
+              "system"
+            ],
+            "title": "Source",
+            "default": "manual_ui"
+          }
+        },
+        "type": "object",
+        "title": "ReopenCaseRequest"
+      },
+      "ReopenWorkflowResponse": {
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/SavedCaseSummary"
+          },
+          "action_taken": {
+            "type": "string",
+            "enum": [
+              "reopened",
+              "already_open"
+            ],
+            "title": "Action Taken"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "manual_ui",
+              "ai_command",
+              "system"
+            ],
+            "title": "Source"
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StewardWorkspaceResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "case",
+          "action_taken",
+          "message",
+          "source",
+          "workspace"
+        ],
+        "title": "ReopenWorkflowResponse"
+      },
+      "SavedCaseSummary": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "case_uuid": {
+            "type": "string",
+            "title": "Case Uuid"
+          },
+          "case_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Number",
+            "description": "Display case number when available; never invented."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "issue_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Summary"
+          },
+          "grievant_or_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grievant Or Class"
+          },
+          "current_step_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "step_1_initial",
+                  "step_2_appeal",
+                  "step_3_appeal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Step Type"
+          },
+          "current_step_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Step Status"
+          },
+          "workspace_status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "reopened",
+              "appealed",
+              "settled",
+              "archived"
+            ],
+            "title": "Workspace Status"
+          },
+          "legacy_case_status": {
+            "type": "string",
+            "title": "Legacy Case Status",
+            "description": "Persisted GrievanceCase.status, distinct from derived workspace status."
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "last_activity_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Activity At"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "reopened_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reopened At"
+          },
+          "latest_outcome_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Outcome Summary"
+          },
+          "latest_outcome_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Outcome Type"
+          },
+          "template_availability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SavedCaseTemplateAvailability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "available_actions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "open_case",
+                "reopen_case",
+                "continue_to_next_step",
+                "view_timeline",
+                "create_form_draft",
+                "settle_case",
+                "archive_case"
+              ]
+            },
+            "type": "array",
+            "title": "Available Actions"
+          },
+          "has_step_progression": {
+            "type": "boolean",
+            "title": "Has Step Progression",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_uuid",
+          "workspace_status",
+          "legacy_case_status"
+        ],
+        "title": "SavedCaseSummary",
+        "description": "List/detail summary for a saved grievance case workspace."
+      },
+      "SavedCaseTemplateAvailability": {
+        "properties": {
+          "step_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "step_1_initial",
+                  "step_2_appeal",
+                  "step_3_appeal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Type"
+          },
+          "template_available": {
+            "type": "boolean",
+            "title": "Template Available",
+            "default": false
+          },
+          "template_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template Id"
+          },
+          "availability_status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "deferred_separate_form_required",
+                  "unconfirmed_pending_steward_confirmation"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Status"
+          }
+        },
+        "type": "object",
+        "title": "SavedCaseTemplateAvailability",
+        "description": "Template buildability for the case's current step."
+      },
+      "StewardWorkspaceResponse": {
+        "properties": {
+          "case_uuid": {
+            "type": "string",
+            "title": "Case Uuid"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "message_count": {
+            "type": "integer",
+            "title": "Message Count"
+          },
+          "workspace_summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Workspace Summary"
+          },
+          "case_overview": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Case Overview"
+          },
+          "lifecycle_actions": {
+            "items": {
+              "$ref": "#/components/schemas/LifecycleActionAvailability"
+            },
+            "type": "array",
+            "title": "Lifecycle Actions"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "case_uuid",
+          "title",
+          "status",
+          "message_count",
+          "workspace_summary",
+          "case_overview"
+        ],
+        "title": "StewardWorkspaceResponse"
+      },
+      "UpdateStatusRequest": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed",
+              "settled",
+              "archived"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "UpdateStatusRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WorkflowStateView": {
+        "properties": {
+          "case_uuid": {
+            "type": "string",
+            "title": "Case Uuid"
+          },
+          "explicit_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "case_open",
+                  "step_1_analysis",
+                  "step_1_draft",
+                  "step_1_awaiting_steward_review",
+                  "step_1_official",
+                  "step_1_awaiting_management_response",
+                  "step_1_response_received",
+                  "step_1_decision_required",
+                  "step_1_resolved",
+                  "step_1_appealed",
+                  "step_2_analysis",
+                  "step_2_draft",
+                  "step_2_awaiting_steward_review",
+                  "step_2_official",
+                  "step_2_awaiting_management_response",
+                  "step_2_response_received",
+                  "step_2_decision_required",
+                  "step_2_resolved",
+                  "step_2_appealed",
+                  "step_3_analysis",
+                  "step_3_draft",
+                  "step_3_awaiting_steward_review",
+                  "step_3_official",
+                  "step_3_awaiting_management_response",
+                  "step_3_response_received",
+                  "step_3_decision_required",
+                  "step_3_resolved",
+                  "settled",
+                  "closed",
+                  "reopened"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Explicit State"
+          },
+          "current_grievance_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Grievance Step"
+          },
+          "case_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Status"
+          },
+          "inferred": {
+            "type": "boolean",
+            "title": "Inferred",
+            "default": false
+          },
+          "inference_confidence": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "inferred",
+              "unknown"
+            ],
+            "title": "Inference Confidence",
+            "default": "confirmed"
+          },
+          "permitted_next_states": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permitted Next States"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_uuid",
+          "explicit_state"
+        ],
+        "title": "WorkflowStateView"
+      }
+    }
+  }
+}

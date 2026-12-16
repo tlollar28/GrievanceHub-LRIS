@@ -1,0 +1,41 @@
+{% macro limitations_panel(report, presentation) -%}
+{% set limitations = presentation.limitations %}
+{% set notices = presentation.steward_gap_notices if presentation.steward_gap_notices else [] %}
+<div class="limitations-section warning-panel">
+  {% if limitations.known_facts %}
+  <div class="known-facts">
+    <h4>Known Facts Considered</h4>
+    <ul>
+      {% for fact in limitations.known_facts %}
+      <li>{{ fact }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if limitations.missing_facts %}
+  <div class="missing-facts">
+    <h4>Information still needed</h4>
+    <ul>
+      {% for fact in limitations.missing_facts %}
+      <li>{{ fact }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% for notice in notices %}
+  <div class="source-gap">
+    {{ notice }}
+  </div>
+  {% endfor %}
+
+  {% if limitations.caveats %}
+  <div class="caveats">
+    {% for caveat in limitations.caveats %}
+    <p class="caveat">{{ caveat }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{%- endmacro %}

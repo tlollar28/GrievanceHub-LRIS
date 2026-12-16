@@ -1,0 +1,111 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.key
+secrets/
+
+# Test / cache
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Reports / uploads / runtime data (generated or sensitive)
+reports/
+!app/templates/reports/
+!app/templates/reports/**
+!app/static/reports/
+!app/static/reports/**
+!tests/fixtures/reports/
+!tests/fixtures/reports/**
+data/reports/
+data/sources/
+app/sources/**/*.zip
+data/incoming/
+data/processed/
+data/backups/
+data/indexes/
+data/logs/
+uploads/
+docs/report_reference/
+
+# Generated grievance forms (filled exports)
+data/case_forms/
+data/generated/forms/
+
+data/case_assets/
+
+# Raw documents and exports
+*.xlsx
+*.pdf
+!app/assets/grievance_templates/
+!app/assets/grievance_templates/**
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated vector indexes
+*.tv
+*.tvim
+
+_gen_state.ps1
+_iter2_patch.py
+_patch.txt
+
+# Node / frontend
+node_modules/
+.next/
+dist/
+build/
+coverage/
+frontend/coverage/
+frontend/dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfvars
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local generated files
+/docs/temp/
+/*.zip
+
+# Generated source data
+/app/sources/source_index.json
+
+# Optional locally installed grievance form assets
+/app/assets/grievance_templates/**/*.pdf
+/app/assets/grievance_templates/**/*.jpg
+
+# Local PostgreSQL test credentials
+/.env.test.local
+
+# Python packaging artifacts
+*.egg-info/
+
+/docs/learning/
+/tmp/
+/scripts/e8_clearance_inventory.py
+/evaluation/results/e5_logs/

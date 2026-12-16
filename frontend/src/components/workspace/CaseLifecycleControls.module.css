@@ -1,0 +1,11 @@
+.controls { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); background: var(--bg-elevated); }
+.controls h2 { font-size: 1rem; margin-top: 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.buttons button { padding: .6rem .8rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.buttons button:disabled { opacity: .55; cursor: not-allowed; }
+.buttons button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.overlay { position: fixed; inset: 0; z-index: 1000; background: #0008; display: grid; place-items: center; padding: 1rem; }
+.dialog { background: var(--bg-surface); color: var(--text-primary); width: min(100%, 32rem); max-height: 90vh; overflow: auto; border: 1px solid var(--border-strong); border-radius: .75rem; padding: 1.5rem; }
+.dialog label { display: grid; gap: .4rem; margin-bottom: 1rem; }
+.dialog textarea { min-height: 6rem; }
+.dialog textarea, .dialog select { font: inherit; padding: .5rem; background: var(--bg-composer); color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }

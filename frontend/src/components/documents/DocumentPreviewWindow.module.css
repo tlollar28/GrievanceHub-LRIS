@@ -1,0 +1,268 @@
+.previewBody {
+  margin: 0;
+  min-width: 20rem;
+  color: #172033;
+  background: #d8dde6;
+  font-family: var(--font-sans);
+}
+
+.previewShell {
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.previewHeader {
+  max-width: 64rem;
+  margin: 0 auto 1rem;
+}
+
+.previewHeader p {
+  margin: 0 0 0.25rem;
+  color: #455167;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.previewHeader h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 1.25rem;
+}
+
+.documentFrame {
+  --bg-app: #f4f6f8;
+  --bg-surface: #fff;
+  --bg-subtle: #f1f4f8;
+  --border: #cbd2dc;
+  --text-primary: #172033;
+  --text-secondary: #4b5568;
+  --accent: #2458a6;
+  --accent-hover: #183f7c;
+  --success: #276749;
+  --warning: #8a6116;
+  --danger: #9f2f3f;
+  --focus-ring: #2458a6;
+  width: min(64rem, 100%);
+  min-height: 42rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  overflow: auto;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #bdc5d1;
+  border-radius: 0.25rem;
+  box-shadow: 0 1rem 2.5rem rgba(23, 32, 51, 0.16);
+}
+
+.actionBar {
+  width: min(64rem, 100%);
+  margin: 1rem auto 2rem;
+  padding: 1rem;
+  color: #e8edf6;
+  background: #151b28;
+  border: 1px solid #303a4c;
+  border-radius: 0.75rem;
+}
+
+.actionBar p {
+  color: #aeb8ca;
+}
+
+.actionButtons,
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.actionButtons button,
+.dialogActions button {
+  min-height: 2.65rem;
+  padding: 0.65rem 1rem;
+  color: #edf2fa;
+  background: #242d3d;
+  border: 1px solid #44506a;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.actionButtons button:hover:not(:disabled),
+.dialogActions button:hover:not(:disabled) {
+  background: #303b50;
+}
+
+.actionButtons button:focus-visible,
+.dialogActions button:focus-visible {
+  outline: 3px solid #80aaff;
+  outline-offset: 2px;
+}
+
+.actionButtons button:disabled,
+.dialogActions button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.actionButtons .primaryButton,
+.dialogActions .primaryButton {
+  color: #07101f;
+  background: #8db1ff;
+  border-color: #8db1ff;
+}
+
+.actionButtons .destructiveButton,
+.dialogActions .destructiveButton {
+  color: #fff1f1;
+  background: #772c39;
+  border-color: #bd6675;
+}
+
+.loading,
+.error {
+  width: min(44rem, 100%);
+  margin: 5rem auto;
+  padding: 1.25rem;
+  color: #e8edf6;
+  background: #151b28;
+  border: 1px solid #303a4c;
+  border-radius: 0.75rem;
+}
+
+.error {
+  border-color: #bd6675;
+}
+
+.spinner {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.75rem;
+  border: 2px solid #526079;
+  border-top-color: #8db1ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.status {
+  margin-top: 0.75rem;
+  color: #c7d2e5;
+}
+
+.triggerError {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--error);
+  font-size: var(--font-size-meta);
+}
+
+.insufficientSupport {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 1.25rem 1.5rem;
+  color: #172033;
+  background: #f7f1e6;
+  border: 1px solid #d7c7a1;
+  border-radius: 0.5rem;
+}
+
+.insufficientSupport p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dialogOverlay {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(7, 10, 16, 0.78);
+}
+
+.dialog {
+  width: min(30rem, 100%);
+  padding: 1.5rem;
+  color: #edf2fa;
+  background: #171e2b;
+  border: 1px solid #3c485e;
+  border-radius: 0.85rem;
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.35);
+}
+
+.dialog h2 {
+  color: #fff;
+}
+
+.dialog p {
+  color: #b7c1d3;
+}
+
+.dialogActions {
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.printFrame {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .previewShell {
+    padding: 0.75rem;
+  }
+
+  .documentFrame {
+    min-height: 32rem;
+    padding: 1rem;
+  }
+
+  .actionButtons button {
+    flex: 1 1 10rem;
+  }
+}
+
+@media print {
+  .previewBody {
+    background: #fff;
+  }
+
+  .previewShell {
+    padding: 0;
+  }
+
+  .previewHeader,
+  .actionBar,
+  .dialogOverlay,
+  .loading,
+  .error {
+    display: none !important;
+  }
+
+  .documentFrame {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

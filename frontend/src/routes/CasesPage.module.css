@@ -1,0 +1,19 @@
+.createButton {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-weight: 650;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+
+.createButton:hover {
+  background: var(--accent-hover);
+}
+
+.createButton:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-ring);
+  outline-offset: var(--focus-outline-offset);
+}

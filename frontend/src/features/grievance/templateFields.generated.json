@@ -1,0 +1,796 @@
+{
+  "official_grievance_worksheet_step_1": [
+    {
+      "id": "form_date",
+      "label": "Date",
+      "section": "Header / Filing Information",
+      "page": 1,
+      "required": true,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "branch_grievance_number",
+      "label": "Branch Grievance Number",
+      "section": "Header / Filing Information",
+      "page": 1,
+      "required": true,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "grievant_name",
+      "label": "Name of Grievant",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "grievant_name_or_class",
+      "label": "Name of Grievant or Class",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "ssn_or_employee_id",
+      "label": "SSN or Employee ID",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "job_classification",
+      "label": "Job Classification",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "grievant_phone",
+      "label": "Grievant Phone",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "home_address",
+      "label": "Home Address",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "zip",
+      "label": "ZIP",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "craft_seniority_date",
+      "label": "Craft Seniority Date",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "service_seniority_date",
+      "label": "Service Seniority Date",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "duty_hours",
+      "label": "Duty Hours",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_name",
+      "label": "Installation Name",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_station_branch",
+      "label": "Installation / Station / Branch",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "veteran_status",
+      "label": "Veteran Status",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "off_days",
+      "label": "Off Days",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "employment_status",
+      "label": "Employment Status",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "violation_national",
+      "label": "National Agreement Violation",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "violation_articles_citations",
+      "label": "Articles / Citations Violated",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "violation_local_mou",
+      "label": "Local MOU Violation",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "violation_other_grounds",
+      "label": "Other Grounds",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "facts_what_happened",
+      "label": "Facts — What Happened",
+      "section": "Facts and Union Contentions",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "corrective_action_requested",
+      "label": "Corrective Action Requested",
+      "section": "Remedy / Corrective Action",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "additional_sheet_attached",
+      "label": "Additional Sheet Attached",
+      "section": "Continuation Pages",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "facts_continued",
+      "label": "Facts and Union Contentions (Continued)",
+      "section": "Facts and Union Contentions (Continued)",
+      "page": 2,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "steward_name",
+      "label": "Steward",
+      "section": "Header / Filing Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "local_branch_number",
+      "label": "Local Branch Number",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_city",
+      "label": "Installation City",
+      "section": "Installation",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_state",
+      "label": "Installation State",
+      "section": "Installation",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_zip",
+      "label": "Installation ZIP",
+      "section": "Installation",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "facts_dates",
+      "label": "Facts of Grievance — Date(s)",
+      "section": "Facts of Grievance",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "facts_time",
+      "label": "Facts of Grievance — Time",
+      "section": "Facts of Grievance",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "facts_location",
+      "label": "Facts of Grievance — Location",
+      "section": "Facts of Grievance",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "employee_level",
+      "label": "Level",
+      "section": "Employment Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "employee_step",
+      "label": "Step",
+      "section": "Employment Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    }
+  ],
+  "official_standard_grievance_form_step_2": [
+    {
+      "id": "form_date",
+      "label": "Date",
+      "section": "Header / Filing Information",
+      "page": 1,
+      "required": true,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "branch_grievance_number",
+      "label": "Branch Grievance Number",
+      "section": "Header / Filing Information",
+      "page": 1,
+      "required": true,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "usps_number",
+      "label": "USPS Number",
+      "section": "Header / Filing Information",
+      "page": 1,
+      "required": true,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_name",
+      "label": "Installation Name",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_station_branch",
+      "label": "Installation / Station / Branch",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "local_branch_number",
+      "label": "Local Branch Number",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "installation_phone_office",
+      "label": "Installation Phone (Office)",
+      "section": "Installation / Branch",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "grievant_name",
+      "label": "Name of Grievant",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "grievant_name_or_class",
+      "label": "Name of Grievant or Class",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "ssn_or_employee_id",
+      "label": "SSN or Employee ID",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "job_classification",
+      "label": "Job Classification",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "grievant_phone",
+      "label": "Grievant Phone",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "home_address",
+      "label": "Home Address",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "zip",
+      "label": "ZIP",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "craft_seniority_date",
+      "label": "Craft Seniority Date",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "service_seniority_date",
+      "label": "Service Seniority Date",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "duty_hours",
+      "label": "Duty Hours",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "veteran_status",
+      "label": "Veteran Status",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "off_days",
+      "label": "Off Days",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "employment_status",
+      "label": "Employment Status",
+      "section": "Grievant Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step1_meeting_datetime",
+      "label": "Step 1 Meeting Date/Time",
+      "section": "Step 1 Meeting Details",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step1_usps_representative",
+      "label": "Step 1 USPS Representative",
+      "section": "Step 1 Meeting Details",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step1_grievant_or_steward",
+      "label": "Step 1 Grievant or Steward Participants",
+      "section": "Step 1 Meeting Details",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step1_decision_by_name_title",
+      "label": "Step 1 Decision By (Name/Title)",
+      "section": "Step 1 Decision Details",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step2_designee_name_title",
+      "label": "Step 2 Designee (Name/Title)",
+      "section": "Step 2 Appeal Information",
+      "page": 1,
+      "required": true,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step2_union_rep",
+      "label": "Union Representative",
+      "section": "Step 2 Appeal Information",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "union_business_address",
+      "label": "Union Business Address",
+      "section": "Union Representative",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "union_rep_phone_office",
+      "label": "Union Rep Phone (Office)",
+      "section": "Union Representative",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "union_rep_phone_other",
+      "label": "Union Rep Phone (Other)",
+      "section": "Union Representative",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "violation_national",
+      "label": "National Agreement Violation",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "violation_articles_citations",
+      "label": "Articles / Citations Violated",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "violation_local_mou",
+      "label": "Local MOU Violation",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "violation_other_grounds",
+      "label": "Other Grounds",
+      "section": "Contract Provisions Violated",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "facts_what_happened",
+      "label": "Facts — What Happened",
+      "section": "Facts and Union Contentions",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "facts_datetime_location",
+      "label": "Facts — Date/Time/Location",
+      "section": "Facts and Union Contentions",
+      "page": 1,
+      "required": false,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "corrective_action_requested",
+      "label": "Corrective Action Requested",
+      "section": "Remedy / Corrective Action",
+      "page": 1,
+      "required": true,
+      "protected": false,
+      "editable": true,
+      "multiline": true
+    },
+    {
+      "id": "additional_sheet_attached",
+      "label": "Additional Sheet Attached",
+      "section": "Continuation Pages",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "step1_decision_outcome",
+      "label": "Step 1 Decision",
+      "section": "Step 1 Decision Details",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "employee_level",
+      "label": "Level",
+      "section": "Employment Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    },
+    {
+      "id": "employee_step",
+      "label": "Step",
+      "section": "Employment Information",
+      "page": 1,
+      "required": false,
+      "protected": true,
+      "editable": true,
+      "multiline": false
+    }
+  ]
+}

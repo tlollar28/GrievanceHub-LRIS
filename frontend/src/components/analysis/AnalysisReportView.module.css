@@ -1,0 +1,242 @@
+.report {
+  width: min(100%, 8.5in);
+  margin: 0 auto;
+  padding: 0.7in;
+  background: #fff;
+  color: #172033;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+.reportHeader {
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid #172033;
+}
+
+.reportTitle {
+  margin: 0.6rem 0;
+  color: #101828;
+  font-size: 24pt;
+  line-height: 1.15;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  color: #475467;
+  font-size: 9.5pt;
+}
+
+.tempBadge,
+.officialBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #98a2b3;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.officialBadge {
+  border-color: #067647;
+  color: #067647;
+}
+
+.block {
+  margin-top: 1.35rem;
+  break-inside: avoid;
+}
+
+.blockHeading {
+  margin: 0.15rem 0 0.65rem;
+  color: #101828;
+  font-size: 14pt;
+  line-height: 1.25;
+}
+
+.sectionHeading {
+  margin: 1rem 0 0.4rem;
+  color: #344054;
+  font-size: 11pt;
+}
+
+.kindLabel,
+.roleLabel {
+  margin: 0;
+  color: #667085;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.generated,
+.recommendation {
+  white-space: pre-wrap;
+}
+
+.recommendation {
+  padding: 0.85rem 1rem;
+  border-left: 4px solid #175cd3;
+  background: #eff8ff;
+}
+
+.list {
+  margin: 0.5rem 0;
+  padding-left: 1.35rem;
+}
+
+.list li + li {
+  margin-top: 0.35rem;
+}
+
+.checklist {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.65rem;
+}
+
+.checklist li::before {
+  position: absolute;
+  left: 0;
+  content: '☐';
+  font-size: 1.05em;
+}
+
+.checklist li + li {
+  margin-top: 0.4rem;
+}
+
+.detailedBlock {
+  break-inside: auto;
+}
+
+.framework {
+  margin: 0.75rem 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #175cd3;
+  background: #f5f8ff;
+}
+
+.framework h5,
+.issueCard h5 {
+  margin: 0 0 0.55rem;
+  color: #101828;
+  font-size: 12pt;
+}
+
+.issueList {
+  display: grid;
+  gap: 1rem;
+}
+
+.issueCard {
+  padding: 1rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 0.35rem;
+  break-inside: avoid;
+}
+
+.issueCard h6 {
+  margin: 0.75rem 0 0.2rem;
+  color: #344054;
+  font-size: 9pt;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.issueCard p {
+  margin: 0.25rem 0;
+}
+
+.researchFinding {
+  margin-top: 0.75rem !important;
+  padding-top: 0.6rem;
+  border-top: 1px solid #eaecf0;
+  color: #475467;
+  font-style: italic;
+}
+
+.citationsPage {
+  margin-top: 1.75rem;
+}
+
+.citationHeading {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #172033;
+}
+
+.authorityItem,
+.evidenceItem {
+  margin-top: 0.75rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #d0d5dd;
+  break-inside: avoid;
+}
+
+.citationRef {
+  margin: 0.25rem 0;
+  color: #344054;
+  font-size: 9.5pt;
+  font-weight: 700;
+}
+
+.citationButton {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #175cd3;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.quote {
+  margin: 0.6rem 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid #98a2b3;
+  color: #344054;
+}
+
+.exportHint {
+  margin: 0.35rem 0 0;
+  color: #667085;
+  font-size: 9pt;
+}
+
+.warningBlock {
+  padding: 0.85rem 1rem;
+  border: 1px solid #fdb022;
+  background: #fffaeb;
+}
+
+@media (max-width: 760px) {
+  .report {
+    min-width: 680px;
+    padding: 0.45in;
+  }
+}
+
+@media print {
+  .report {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .citationsPage {
+    break-before: page;
+  }
+}

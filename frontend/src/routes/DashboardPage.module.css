@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  width: min(86rem, 100%);
+  margin: 0 auto;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.intro h1,
+.intro p {
+  margin: 0;
+}
+
+.intro h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.intro p {
+  max-width: 52rem;
+  color: var(--text-secondary);
+}
+
+.recentCases {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-5);
+}
+
+@media (max-width: 64rem) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

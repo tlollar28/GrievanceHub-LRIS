@@ -1,0 +1,27 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--top-bar-height) - (var(--panel-padding) * 2));
+  margin: calc(var(--panel-padding) * -1);
+  background: var(--bg-app);
+}
+
+.primaryBody {
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+
+.main {
+  min-width: 0;
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  background: var(--bg-app);
+}
+
+.mainInner {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}

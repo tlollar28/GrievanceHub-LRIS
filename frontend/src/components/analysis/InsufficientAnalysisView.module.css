@@ -1,0 +1,56 @@
+.review {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: #172033;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #667085;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 1rem;
+  color: #101828;
+  font-size: 1.65rem;
+}
+
+.notice {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  color: #7a4d14;
+  background: #fffaeb;
+  border: 1px solid #fdb022;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.review h3 {
+  margin: 1.35rem 0 0.5rem;
+  color: #101828;
+  font-size: 1.05rem;
+}
+
+.review p,
+.review li {
+  line-height: 1.55;
+}
+
+.review ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.review li + li {
+  margin-top: 0.35rem;
+}
+
+.next {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d0d5dd;
+}

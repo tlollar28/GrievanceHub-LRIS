@@ -1,0 +1,23 @@
+[
+    {
+        "source_id":  "fictional_staff_handbook",
+        "source_name":  "Fictional Staff Handbook",
+        "source_type":  "synthetic",
+        "chunk_id":  "fictional_staff_handbook_0",
+        "text":  "For this fictional workplace, routine schedule changes require written notice to the employee."
+    },
+    {
+        "source_id":  "fictional_staff_handbook",
+        "source_name":  "Fictional Staff Handbook",
+        "source_type":  "synthetic",
+        "chunk_id":  "fictional_staff_handbook_1",
+        "text":  "In this fictional workplace, employees may request leave using the internal leave-request form."
+    },
+    {
+        "source_id":  "fictional_grievance_procedure",
+        "source_name":  "Fictional Grievance Procedure",
+        "source_type":  "synthetic",
+        "chunk_id":  "fictional_grievance_procedure_0",
+        "text":  "Under this fictional procedure, unresolved workplace disputes may be submitted for review through a documented grievance process."
+    }
+]

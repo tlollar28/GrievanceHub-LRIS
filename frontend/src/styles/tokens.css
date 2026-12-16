@@ -1,0 +1,65 @@
+:root {
+  /* Color */
+  --bg-app: #0c111a;
+  --bg-surface: #151c27;
+  --bg-elevated: #192230;
+  --bg-subtle: #1c2533;
+  --bg-secondary: #1c2533;
+  --bg-composer: #101722;
+  --border: #303b4d;
+  --border-strong: #46546b;
+  --text-primary: #edf2f8;
+  --text-secondary: #b5c0d1;
+  --text-muted: #8794a8;
+  --accent: #8db1ff;
+  --accent-hover: #aac5ff;
+  --accent-contrast: #07101f;
+  --hover: #232e40;
+  --focus-ring: #a8c4ff;
+  --success: #6fd1a3;
+  --warning: #e7bd6c;
+  --error: #ff9da9;
+  --danger: #ff9da9;
+  --destructive-bg: #6d2a36;
+
+  /* Spacing (8px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Consolas, monospace;
+  --font-size-meta: 0.75rem;
+  --font-size-body: 0.875rem;
+  --font-size-section: 1rem;
+  --font-size-title: 1.25rem;
+  --line-height-body: 1.45;
+
+  /* Focus */
+  --focus-outline-width: 2px;
+  --focus-outline-offset: 2px;
+
+  /* Panels */
+  --side-nav-width: 14rem;
+  --top-bar-height: 3.25rem;
+  --panel-padding: var(--space-4);
+  --radius-sm: 0.45rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-surface: 0 1rem 2rem rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,155 @@
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page {
+  min-height: 55rem;
+  color: #111827;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page + .page {
+  padding-top: 2rem;
+  border-top: 2px dashed #aeb6c2;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid #111827;
+}
+
+.organization {
+  margin: 0 0 0.3rem;
+  color: #374151;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.formHeader h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.formMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #374151;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.editNotice {
+  margin: 0.75rem 0;
+  color: #4b5563;
+  font-size: 0.72rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #6b7280;
+  border-left: 1px solid #6b7280;
+}
+
+.officialField {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.45rem;
+  border-right: 1px solid #6b7280;
+  border-bottom: 1px solid #6b7280;
+  color: #111827;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.wideField {
+  grid-column: 1 / -1;
+}
+
+.officialField input,
+.officialField textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.25rem;
+  color: #111827;
+  background: #fffef5;
+  border: 0;
+  border-bottom: 1px solid #9ca3af;
+  border-radius: 0;
+  font: 400 0.82rem/1.35 Arial, Helvetica, sans-serif;
+  text-transform: none;
+}
+
+.officialField textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.officialField input:focus-visible,
+.officialField textarea:focus-visible {
+  outline: 3px solid #2f65c8;
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.required {
+  color: #9f1239;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  color: #4b5563;
+  font-size: 0.65rem;
+}
+
+@media (max-width: 720px) {
+  .page {
+    min-width: 42rem;
+  }
+}
+
+@media print {
+  .document {
+    gap: 0;
+  }
+
+  .page {
+    min-height: 0;
+    break-after: page;
+  }
+
+  .page:last-child {
+    break-after: auto;
+  }
+
+  .page + .page {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .editNotice {
+    display: none;
+  }
+
+  .officialField input,
+  .officialField textarea {
+    background: #fff;
+  }
+}

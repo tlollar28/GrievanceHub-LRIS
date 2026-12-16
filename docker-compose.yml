@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: grievancehub-postgres
+    environment:
+      POSTGRES_DB: grievancehub
+      POSTGRES_USER: grievancehub_user
+      POSTGRES_PASSWORD: ${GH_DATABASE_PASSWORD:?GH_DATABASE_PASSWORD must be configured}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - grievancehub_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  grievancehub_postgres_data:
